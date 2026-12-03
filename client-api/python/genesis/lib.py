@@ -64,11 +64,15 @@ def unregister_object_tags(tags,value):
 
 
 def create_objects(rapi, description, parent_id):
+    arr = []
     if isinstance(description,list):
         for x in description:
-            create_object( rapi, x, parent_id )
+            o = create_object( rapi, x, parent_id )
+            arr.append(o)
     else:
-        create_object( rapi, description, parent_id )
+        o = create_object( rapi, description, parent_id )
+        arr.append(o)
+    return arr
 
 def create_object(rapi, description, parent_id):
     #print("genesis: create_object type=",description["type"])
